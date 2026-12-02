@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* Token dari situs landing (website-layes-consultant/src/app/globals.css), mengikuti logo Layes.
+   Ditambah: status kewajiban pajak dan warna grafik (divalidasi skill dataviz, terang & gelap). */
+:root {
+  --bg: #f3f7fa;
+  --surface: #eaf0f6;
+  --card: #ffffff;
+  --ink: #0f213b;
+  --muted: #4a5a70;
+  --line: #d8e0ea;
+  --navy: #0d3061;
+  --navy-2: #08224a;
+  --on-navy: #ffffff;
+  --on-navy-muted: #b8c6dc;
+  --accent: #14c4bf;
+  --accent-hover: #0fb0ab;
+  --accent-soft: #e2f6f5;
+  --accent-ink: #00626b;
+  --tint: #e6eef8;
+  --focus: #2f7de1;
+
+  /* Status: selalu dengan ikon + label, tidak pernah warna saja */
+  --ok-bg: #e3f5e6;
+  --ok-ink: #0b6b1c;
+  --ok-dot: #0aac23;
+  --soon-bg: #fff3d6;
+  --soon-ink: #7a4a00;
+  --soon-dot: #fbb315;
+  --late-bg: #fde7e7;
+  --late-ink: #a61b1b;
+  --late-dot: #dc3c3d;
+  --open-bg: #e6eef8;
+  --open-ink: #0d3061;
+  --open-dot: #2f6fc4;
+  --none-bg: #eef1f5;
+  --none-ink: #5b6a7f;
+  --none-dot: #9aa8ba;
+
+  /* Grafik: pendapatan, biaya */
+  --series-1: #0e9f9a;
+  --series-2: #2563b8;
+  --grid: #e7ecf2;
+  --axis: #c2cbd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #061630;
+    --surface: #0b2240;
+    --card: #0f2a4d;
+    --ink: #e8eef7;
+    --muted: #a3b2c8;
+    --line: #1d3a60;
+    --navy-2: #061630;
+    --accent: #2fd6d0;
+    --accent-soft: #0b3a45;
+    --accent-ink: #9ff0ec;
+    --tint: #16335a;
+    --focus: #6aa8ff;
+
+    --ok-bg: #0f3a2a;
+    --ok-ink: #7fe08f;
+    --late-bg: #4a1a22;
+    --late-ink: #ffb3b3;
+    --soon-bg: #45360c;
+    --soon-ink: #ffd98a;
+    --open-bg: #16335a;
+    --open-ink: #b9d3ff;
+    --open-dot: #6aa8ff;
+    --none-bg: #132f52;
+    --none-ink: #a3b2c8;
+
+    --series-1: #20b3ad;
+    --series-2: #4f92ea;
+    --grid: #1a3559;
+    --axis: #34527a;
+    color-scheme: dark;
+  }
+}
+
+/* Titik/ikon status di atas sidebar navy: versi lebih terang supaya ≥ 3:1 (WCAG 1.4.11). */
+.on-navy {
+  --ok-dot: #4cd964;
+  --soon-dot: #fbb315;
+  --late-dot: #ff8f8f;
+  --open-dot: #8ab4ff;
+  --none-dot: #a9b6c8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-tint: var(--tint);
+  --color-focus: var(--focus);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", ui-sans-serif, system-ui, Arial, sans-serif;
+
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  --radius-card: 14px;
+  --radius-panel: 20px;
+  --radius-field: 10px;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Satu-satunya gerak otomatis di dashboard: bagian garis tenggat yang sudah lewat terisi sampai hari ini. */
+@keyframes elapse {
+  from {
+    transform: scaleX(0);
+  }
+}
+.timeline-elapsed {
+  transform-origin: left;
+  animation: elapse 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@utility rv {
+  animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding-inline: 18px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s, opacity 0.2s;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #08224a;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-navy {
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+  .btn-navy:hover:not(:disabled) {
+    background: var(--navy-2);
+  }
+  .btn-line {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--card);
+  }
+  .btn-line:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+  .btn-sm {
+    min-height: 32px;
+    padding-inline: 12px;
+    font-size: var(--text-xs);
+  }
+  .field {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--card);
+    color: var(--ink);
+    font-size: var(--text-sm);
+  }
+  .field:focus {
+    border-color: var(--focus);
+    outline: none;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--muted);
+  }
+}
